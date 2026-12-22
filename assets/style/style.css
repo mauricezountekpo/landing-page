@@ -1,0 +1,282 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-variable.ttf");
+  font-weight: 100 900;
+}
+
+:root {
+  --white: hsl(0, 0%, 100%);
+  --light-blue: hsl(224, 100%, 95%);
+  --border-blue: hsl(220, 100%, 64%);
+  --hover-blue: hsl(228, 100%, 60%);
+  --blue: hsl(228, 99%, 58%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--blue);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background-color: var(--blue);
+  border-bottom: 1px solid var(--border-blue);
+}
+
+.top-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.top-bar__brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--white);
+}
+
+.top-bar__burger {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.top-bar__burger:active {
+  opacity: 0.7;
+}
+
+.top-bar__burger-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.menu-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 3.25rem 1.5rem;
+  background-color: var(--blue);
+  border-bottom: 1px solid var(--border-blue);
+}
+
+.menu-panel__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-panel__link {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.menu-panel__link:hover {
+  text-decoration: underline;
+}
+
+.menu-panel__link:active {
+  opacity: 0.7;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.page--menu-open {
+  overflow: hidden;
+}
+
+.page--menu-open .menu-panel,
+.page--menu-open .overlay {
+  display: block;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3.5rem 2rem;
+}
+
+.hero__title {
+  font-size: 2.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.hero__text {
+  max-width: 400px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--light-blue);
+}
+
+.impact-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 328px;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-blue);
+}
+
+.impact-card:hover {
+  background-color: var(--hover-blue);
+}
+
+.impact-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.impact-card__icon {
+  width: 32px;
+  height: 32px;
+}
+
+.impact-card__number {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.impact-card__label {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.impact-card__text {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--light-blue);
+}
+
+.charity-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-blue);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 1024px) {
+  main {
+    display: grid;
+    grid-template-columns: 45% 55%;
+  }
+
+  .top-bar {
+    padding: 1.5rem 3rem;
+  }
+
+  .menu-panel {
+    left: auto;
+    right: 0;
+    width: 396px;
+    height: calc(100vh - 73px);
+    padding: 3.5rem 3rem;
+    border-bottom: none;
+    border-left: 1px solid var(--border-blue);
+  }
+
+  .menu-panel__list {
+    align-items: flex-end;
+  }
+
+  .hero {
+    gap: 2.5rem;
+    padding: 3.5rem 3rem;
+    border-right: 1px solid var(--border-blue);
+  }
+
+  .hero__title {
+    max-width: 410px;
+    font-size: 3.5rem;
+  }
+
+  .impact__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+  }
+
+  .impact-card {
+    min-height: 0;
+    padding: 2rem;
+  }
+
+  .impact-card:nth-child(1),
+  .impact-card:nth-child(2) {
+    border-top: none;
+  }
+
+  .impact-card:nth-child(even) {
+    border-left: 1px solid var(--border-blue);
+  }
+
+  .charity-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero__title {
+    font-size: 3.9rem;
+  }
+}
